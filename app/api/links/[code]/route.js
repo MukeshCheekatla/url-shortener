@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
-import { deleteLink, findByCode } from "@/lib/db";
+import { findByCode, deleteLink } from "@/lib/db";
 
-export async function DELETE(request, context) {
+export async function GET(request, context) {
   const { code } = await context.params;
 
-  // Check if exists
   const link = await findByCode(code);
   if (!link) {
     return NextResponse.json(
@@ -13,7 +12,20 @@ export async function DELETE(request, context) {
     );
   }
 
-  // Delete
+  return NextResponse.json(link, { status: 200 });
+}
+
+export async function DELETE(request, context) {
+  const { code } = await context.params;
+
+  const link = await findByCode(code);
+  if (!link) {
+    return NextResponse.json(
+      { error: "Not found" },
+      { status: 404 }
+    );
+  }
+
   await deleteLink(code);
 
   return NextResponse.json(
