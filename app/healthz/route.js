@@ -1,10 +1,6 @@
-// app/api/healthz/route.js
+// app/healthz/route.js
+import { NextResponse } from "next/server";
+
 export function GET() {
-  return new Response(
-    JSON.stringify({
-      ok: true,
-      version: "1.0",
-    }),
-    { status: 200 }
-  );
+  return NextResponse.json({ ok: true, version: "1.0" }, { status: 200 });
 }
