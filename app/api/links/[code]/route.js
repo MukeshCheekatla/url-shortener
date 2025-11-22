@@ -5,8 +5,9 @@ import {
   incrementClicks,
 } from "@/lib/db";
 
-export async function GET(_, { params }) {
-  const { code } = params;
+export async function GET(request, context) {
+  const { code } = await context.params;
+
 
   const link = await findByCode(code);
   if (!link) {
@@ -14,6 +15,5 @@ export async function GET(_, { params }) {
   }
 
   await incrementClicks(code);
-
   return redirect(link.target_url);
 }
