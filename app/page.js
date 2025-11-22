@@ -1,24 +1,38 @@
-// app/page.js
 "use client";
 
 import { useEffect, useState } from "react";
 import AddLinkForm from "@/components/AddLinkForm";
+import LinkTable from "@/components/LinkTable";
 
-export default function Page() {
+export default function HomePage() {
   const [links, setLinks] = useState([]);
   const [loading, setLoading] = useState(true);
 
   async function fetchLinks() {
     setLoading(true);
+
     const res = await fetch("/api/links");
     const data = await res.json();
-    setLinks(data.links || []);
+
+    // FIX: normalize API response
+    const normalized = Array.isArray(data) ? data : data.links || [];
+
+    setLinks(normalized);
     setLoading(false);
   }
 
-  useEffect(() => {
+  async function handleDelete(code) {
+    await fetch(`/api/links/${code}`, { method: "DELETE" });
     fetchLinks();
-  }, []);
+  }
+
+  useEffect(() => {
+  async function load() {
+    await fetchLinks();
+  }
+  load();
+}, []);
+
 
   return (
     <div style={{ padding: "20px" }}>
@@ -29,9 +43,9 @@ export default function Page() {
       {loading ? (
         <p>Loading...</p>
       ) : links.length === 0 ? (
-        <p>No links yet</p>
+        <p>No links found</p>
       ) : (
-        <pre>{JSON.stringify(links, null, 2)}</pre>
+        <LinkTable links={links} onDelete={handleDelete} />
       )}
     </div>
   );
