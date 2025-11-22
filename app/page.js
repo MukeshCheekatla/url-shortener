@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import AddLinkForm from "@/components/AddLinkForm";
 
 export default function Page() {
   const [links, setLinks] = useState([]);
@@ -22,6 +23,8 @@ export default function Page() {
   return (
     <div style={{ padding: "20px" }}>
       <h1>TinyLink Dashboard</h1>
+
+      <AddLinkForm onCreated={fetchLinks} />
 
       {loading ? (
         <p>Loading...</p>
